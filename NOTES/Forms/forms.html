@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forms</title>
+    <link rel="stylesheet" href="/dist/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <form action="" novalidate>
+        <div class="form-floating mt-3">
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            placeholder="Email"
+            required
+          />
+          <label for="email">Email</label>
+          <div class="invalid-feedback">Gurrr type an email</div>
+          <div class="valid-feedback">IK dats right</div>
+        </div>
+        <button class="btn btn-outline-primary mt-1">submit</button>
+      </form>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="./dist/bootstrap.bundle.min.js"></script>
+
+    <!-- Your custom script -->
+    <script>
+      const form = document.querySelector("form");
+      form.addEventListener("submit", (e) => {
+        if (!form.checkValidity()) {
+          e.preventDefault();
+        }
+        form.classList.add("was-validated");
+      });
+    </script>
+  </body>
+</html>
