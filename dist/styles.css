@@ -1360,13 +1360,15 @@ textarea.form-control-lg{min-height:calc(1.5em + 1rem + calc(var(--bs-border-wid
   transform: scale(0.98);
   color: var(--bs-primary) !important;
   text-decoration: underline;
-  text-shadow: 0px 3px 3px #dae139;
+  text-shadow: 0px 3px 3px #0000007c;
   font-weight: 550;
 }
 .nav-link:active {
   transform: scale(0.95);
   font-style: italic;
+  font-family: pix;
   color: var(--bs-warning) !important;
+  text-shadow: 0px 3px 3px #0000007c;
   text-decoration: underline;
 }
 /* Navbar Toggler - Mobile menu button */
@@ -1403,12 +1405,16 @@ textarea.form-control-lg{min-height:calc(1.5em + 1rem + calc(var(--bs-border-wid
    ========================================================================== */
 /* Button Base - Smooth transitions */
 .btn {
-  transition: transform 0.15s ease-in-out;
+  transition: all 0.3s ease; /* Smooth revert when button is released */
+  transition-property: transform, box-shadow, font-weight, font-family, font-style, text-shadow;
 }
 .btn:active {
   transform: scale(0.95);
-  font-weight: 550;
+  font-weight: bolder;
+  font-family: pix;
   font-style: italic;
+  text-shadow: 0px 3px 3px #0000007c;
+  transition: all 0.1s ease; /* Quick pop when pressed */
 }
 /* ==========================================================================
    4. Cards - Interactive product display cards
@@ -1429,7 +1435,7 @@ textarea.form-control-lg{min-height:calc(1.5em + 1rem + calc(var(--bs-border-wid
 /* Card Active State - Press effect */
 .card:active {
   font-style: italic;
-  transform: scale(0.98);
+  color: var(--bs-warning);
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
   border-color: var(--bs-primary);
 }
@@ -1475,7 +1481,7 @@ textarea.form-control-lg{min-height:calc(1.5em + 1rem + calc(var(--bs-border-wid
   transform: scale(0.2);
   filter: invert(100%);
   animation-name: roShrink;
-  animation-duration: 3s;
+  animation-duration: 6s;
   animation-iteration-count: infinite;
 }
 /* Card Animations - Scroll-driven animation for modern browsers */
@@ -1574,7 +1580,7 @@ textarea.form-control-lg{min-height:calc(1.5em + 1rem + calc(var(--bs-border-wid
 /* Rotate and Shrink Animation */
 @keyframes roShrink {
   0% {
-    transform: scale(1) rotate(0deg);
+    transform: scale(0.9) rotate(0deg);
   }
   20% {
     transform: scale(0.5) rotate(0deg);
@@ -1583,7 +1589,7 @@ textarea.form-control-lg{min-height:calc(1.5em + 1rem + calc(var(--bs-border-wid
     transform: scale(0.8) rotate(180deg);
   }
   60% {
-    transform: scale(1) rotate(270deg);
+    transform: scale(0.8) rotate(270deg);
   }
   80% {
     transform: scale(0.5) rotate(360deg);
@@ -1624,6 +1630,34 @@ textarea.form-control-lg{min-height:calc(1.5em + 1rem + calc(var(--bs-border-wid
 ::selection {
   background-color: #dae139;
 }
+/* fonts */
+@font-face {
+  font-family: pix;
+  src: url(/fonts/RubikPuddles-Regular.ttf);
+}
+@font-face {
+  font-family: snymo;
+  src: url(/fonts/SyneMono-Regular.ttf);
+}
+h1.display-4{
+  font-family: pix; /* Replace with your desired font */
+  font-weight: bolder;
+  font-size: 60px;
+  font-style: italic;
+  color: #0d6dfd;
+  text-shadow: 0px 3px 3px #0000007c;
+}
+h2.display-4{
+  font-family: pix; /* Replace with your desired font */
+  font-weight: bolder;
+  font-style: italic;
+  color: #0d6dfd;
+  text-shadow: 0px 3px 3px #0000007c;
+}
+p {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--bs-secondary);
+}
 /* ==========================================================================
    8. Dialogs - Modal Styling
    ========================================================================== */
@@ -1655,19 +1689,25 @@ body .ui-widget-overlay {
   border-radius: 3px !important;
 }
 /* Close button styling */
-/* .ui-dialog .ui-dialog-titlebar-close {
+.ui-dialog .ui-dialog-titlebar-close {
   background: rgb(255, 255, 255) !important;
   border: 1px solid #ffffff !important;
   border-radius: 20% !important;
   transition: all 0.2s ease !important;
-} */
-/* .ui-dialog .ui-dialog-titlebar-close:hover {
+}
+.ui-dialog .ui-dialog-titlebar-close:hover {
   background: #ffca2c !important;
   transform: scale(1.1) !important;
-} */
+}
+/* Target the existing X symbol */
+.ui-dialog .ui-dialog-titlebar-close .ui-button-text {
+  color: #0d6dfd !important; /* Change X color to match your blue theme */
+  font-weight: bold !important;
+  font-size: 1.2rem !important;
+}
 /* Sign up link in login dialog - match navbar link animation */
 #loginDialog a {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: all 0.3s ease !important;
   transform: scale(1) !important;
   color: var(--bs-primary) !important;
   text-decoration: none !important;
@@ -1698,5 +1738,4 @@ body .ui-widget-overlay {
   display: block;
   cursor: pointer;
 }
-
 /*# sourceMappingURL=styles.css.map */

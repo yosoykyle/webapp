@@ -9,7 +9,7 @@ $(document).ready(function() {
             products = data.products;
             displayProducts(currentPage);
             updatePagination();
-            initializeCardAnimations();
+            // Remove initializeCardAnimations() call - will be handled by separate file
         }).fail(function(jqXHR, textStatus, errorThrown) {
             console.error("Failed to load products:", errorThrown);
         });
@@ -34,7 +34,7 @@ $(document).ready(function() {
                             alt="${product.name}"
                         />
                         <div class="card-body text-center mx-auto">
-                            <h5 class="card-title">${product.name}</h5>
+                            <h5 display-7 class="card-title">${product.name}</h5>
                         </div>
                     </div>
                 </div>
@@ -60,31 +60,6 @@ $(document).ready(function() {
         }
         if (currentPage === totalPages) {
             $('#next-btn').addClass('disabled');
-        }
-    }
-
-    // Initialize card animations
-    function initializeCardAnimations() {
-        $('.row').each(function() {
-            $(this).find('.card').each(function(index) {
-                $(this).css('--card-index', index);
-            });
-        });
-
-        // Fallback: IntersectionObserver for Safari/iOS
-        if (!CSS.supports("animation-timeline: --card-timeline")) {
-            const io = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        $(entry.target).addClass('animate');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.2 });
-
-            $('.card').each(function() {
-                io.observe(this);
-            });
         }
     }
 
@@ -120,9 +95,5 @@ $(document).ready(function() {
     
     // Start loading products
     loadProducts();
-
-    // Watch for DOM changes and reinitialize card animations
-    const observer = new MutationObserver(initializeCardAnimations);
-    observer.observe(document.body, { childList: true, subtree: true });
 })
 ;
