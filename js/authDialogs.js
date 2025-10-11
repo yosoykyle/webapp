@@ -396,43 +396,9 @@
       });
 
       // 3.3 - Toggle password visibility for login form (simplified)
-      $(document).on("click", "#toggleLoginPassword", function (e) {
-        e.preventDefault();
-        const $inp = $("#loginPassword");
-        const $btn = $(this);
-        
-        if (!$inp.length) return;
-        
-        const isPassword = $inp.attr("type") === "password";
-        $inp.attr("type", isPassword ? "text" : "password");
-        $btn.text(isPassword ? "🙉" : "🙈");
-      });
-
-      // 3.4 - Toggle password visibility for signup form (simplified)
-      $(document).on("click", "#toggleSignupPassword", function (e) {
-        e.preventDefault();
-        const $inp = $("#signupPassword");
-        const $btn = $(this);
-        
-        if (!$inp.length) return;
-        
-        const isPassword = $inp.attr("type") === "password";
-        $inp.attr("type", isPassword ? "text" : "password");
-        $btn.text(isPassword ? "🙉" : "🙈");
-      });
-
-      // 3.5 - Toggle password visibility for signup confirmation (simplified)
-      $(document).on("click", "#toggleSignupPassword2", function (e) {
-        e.preventDefault();
-        const $inp = $("#signupPassword2");
-        const $btn = $(this);
-        
-        if (!$inp.length) return;
-        
-        const isPassword = $inp.attr("type") === "password";
-        $inp.attr("type", isPassword ? "text" : "password");
-        $btn.text(isPassword ? "🙉" : "🙈");
-      });
+      // 3.3 - Toggle password visibility for login form (simplified)
+      // Moved out of setupDialogs to ensure handlers are bound even if jQuery UI
+      // isn't present at script execution time. See top-level bindings below.
 
       // 3.6 - Format phone input for signup form (user experience, not validation)
       $(document).on("input", "#signupPhone", function () {
@@ -507,4 +473,29 @@
       }
     });
   });
+})(jQuery);
+
+// Global handlers for toggling password visibility.
+// These are outside the jQuery UI init so they always work even if dialogs
+// are injected later or jQuery UI is loaded after this script.
+(function ($) {
+  // Reusable toggle function
+  function togglePassword(buttonSelector, inputSelector) {
+    $(document).on('click', buttonSelector, function (e) {
+      e.preventDefault();
+      const $btn = $(this);
+      const $inp = $(inputSelector);
+      if (!$inp || !$inp.length) return;
+
+      const isPassword = $inp.attr('type') === 'password';
+      $inp.attr('type', isPassword ? 'text' : 'password');
+      // Swap emoji: show closed-eyes when visible, monkey when hidden
+      $btn.text(isPassword ? '🙉' : '🙈');
+    });
+  }
+
+  // Bind handlers for known toggles
+  togglePassword('#toggleLoginPassword', '#loginPassword');
+  togglePassword('#toggleSignupPassword', '#signupPassword');
+  togglePassword('#toggleSignupPassword2', '#signupPassword2');
 })(jQuery);
