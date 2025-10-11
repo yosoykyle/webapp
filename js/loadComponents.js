@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         await loadScript('./node_modules/jquery-validation/dist/jquery.validate.min.js');
         await loadScript('./node_modules/jquery-validation/dist/additional-methods.min.js');
     } catch (err) {
-        console.warn('Optional UI/validation scripts failed to load:', err);
+        // Optional UI/validation scripts failed to load — ignore silently in production
     }
 
     // Notify authDialogs.js that jQuery UI is ready (authDialogs listens for this event)

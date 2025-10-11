@@ -366,11 +366,11 @@
 /* fonts */
 @font-face {
   font-family: pix;
-  src: url(/fonts/RubikPuddles-Regular.ttf);
+  src: url(./fonts/RubikPuddles-Regular.ttf);
 }
 @font-face {
   font-family: snymo;
-  src: url(/fonts/SyneMono-Regular.ttf);
+  src: url(./fonts/SyneMono-Regular.ttf);
 }
 
 h1.display-4{

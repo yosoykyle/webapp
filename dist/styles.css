@@ -1633,11 +1633,15 @@ textarea.form-control-lg{min-height:calc(1.5em + 1rem + calc(var(--bs-border-wid
 /* fonts */
 @font-face {
   font-family: pix;
-  src: url(/fonts/RubikPuddles-Regular.ttf);
+  src: url(../fonts/RubikPuddles-Regular.ttf);
+  src: url(../fonts/RubikPuddles-Regular.woff);
+  src: url(../fonts/RubikPuddles-Regular.woff2);
 }
 @font-face {
   font-family: snymo;
-  src: url(/fonts/SyneMono-Regular.ttf);
+  src: url(../fonts/SyneMono-Regular.ttf);
+  src: url(../fonts/SyneMono-Regular.woff);
+  src: url(../fonts/SyneMono-Regular.woff2);
 }
 h1.display-4{
   font-family: pix; /* Replace with your desired font */

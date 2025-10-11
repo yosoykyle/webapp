@@ -24,14 +24,15 @@ $(document).ready(function() {
         productContainer.empty();
         
         pageProducts.forEach(product => {
-            // Normalize image path: remove any leading slashes so URL resolves relative
-            // to the current page (prevents requests to the server root like /images/...)
+
+            // Resolve image path relative to the current page so it works whether
+            // the app is served from the server root or a subfolder (/webappp)
             const rawImage = (product.image || '').toString();
             const trimmed = rawImage.replace(/^\/+/, '');
+            // Use the page URL as base so `new URL()` will produce the correct absolute URL
             const resolvedSrc = new URL(trimmed, window.location.href).href;
 
-            // Debug: log the resolvedSrc for troubleshooting in browser console
-            try { console.debug('[productLoader] resolvedSrc for', product.name, resolvedSrc); } catch (e) { /* ignore if console missing */ }
+            // (debug logging removed)
 
             const productCard = `
                 <div class="col">

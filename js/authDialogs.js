@@ -395,52 +395,43 @@
         $("#signupDialog").dialog("open");
       });
 
-      // 3.3 - Toggle password visibility for login form
-      $(document).on("click", "#toggleLoginPassword", function () {
+      // 3.3 - Toggle password visibility for login form (simplified)
+      $(document).on("click", "#toggleLoginPassword", function (e) {
+        e.preventDefault();
         const $inp = $("#loginPassword");
         const $btn = $(this);
+        
+        if (!$inp.length) return;
+        
         const isPassword = $inp.attr("type") === "password";
-
         $inp.attr("type", isPassword ? "text" : "password");
-
-        // Update the emoji based on visibility state
-        if (isPassword) {
-          $btn.text("🙉"); // Show (password is now visible)
-        } else {
-          $btn.text("🙈"); // Hide (password is now hidden)
-        }
+        $btn.text(isPassword ? "🙉" : "🙈");
       });
 
-      // 3.4 - Toggle password visibility for signup form
-      $(document).on("click", "#toggleSignupPassword", function () {
+      // 3.4 - Toggle password visibility for signup form (simplified)
+      $(document).on("click", "#toggleSignupPassword", function (e) {
+        e.preventDefault();
         const $inp = $("#signupPassword");
         const $btn = $(this);
+        
+        if (!$inp.length) return;
+        
         const isPassword = $inp.attr("type") === "password";
-
         $inp.attr("type", isPassword ? "text" : "password");
-
-        // Update the emoji based on visibility state
-        if (isPassword) {
-          $btn.text("🙉"); // Show (password is now visible)
-        } else {
-          $btn.text("🙈"); // Hide (password is now hidden)
-        }
+        $btn.text(isPassword ? "🙉" : "🙈");
       });
 
-      // 3.5 - Toggle password visibility for signup confirmation
-      $(document).on("click", "#toggleSignupPassword2", function () {
+      // 3.5 - Toggle password visibility for signup confirmation (simplified)
+      $(document).on("click", "#toggleSignupPassword2", function (e) {
+        e.preventDefault();
         const $inp = $("#signupPassword2");
         const $btn = $(this);
+        
+        if (!$inp.length) return;
+        
         const isPassword = $inp.attr("type") === "password";
-
         $inp.attr("type", isPassword ? "text" : "password");
-
-        // Update the emoji based on visibility state
-        if (isPassword) {
-          $btn.text("🙉"); // Show (password is now visible)
-        } else {
-          $btn.text("🙈"); // Hide (password is now hidden)
-        }
+        $btn.text(isPassword ? "🙉" : "🙈");
       });
 
       // 3.6 - Format phone input for signup form (user experience, not validation)
@@ -490,7 +481,7 @@
     });
 
     // ===== WINDOW EVENTS =====
-    // 5.1 - Recompute dialog sizes and positions on window resize
+    // 5.1 - Recompute dialog sizes/positions on window resize
     // Recompute dialog sizes/positions on window resize
     $(window).on("resize", function () {
       if ($.ui && $.ui.dialog) {
