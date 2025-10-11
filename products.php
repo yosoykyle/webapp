@@ -6,24 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Products</title>
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="shortcut icon" href="./images/So Popped Logo.png" />
+  <link rel="shortcut icon" href="images/So Popped Logo.png" />
       <link
         rel="icon"
         type="image/png"
         sizes="32x32"
-        href="./images/So Popped Logo.png"
+  href="images/So Popped Logo.png"
       />
       <link
         rel="icon"
         type="image/png"
         sizes="16x16"
-        href="./images/So Popped Logo.png"
+  href="images/So Popped Logo.png"
       />
-      <link rel="apple-touch-icon" href="./images/So Popped Logo.png" />
+  <link rel="apple-touch-icon" href="images/So Popped Logo.png" />
   </head>
   <body>
-    <!-- NAV -->
-    <div id="navbar-placeholder"></div>
+  <!-- NAV (server-side include) -->
+  <?php include_once __DIR__ . '/components/navbar.php'; ?>
     <!-- FEATURED -->
     <main>
       <section class="py-3 text-center container">
@@ -47,12 +47,17 @@
         </div>
       </div>
     </main>
-    <div id="pagination-placeholder"></div>
+    <?php include_once __DIR__ . '/components/pagination.php'; ?>
     <!-- FOOTER  -->
-    <div id="footer-placeholder"></div>
+    <?php include_once __DIR__ . '/components/footer.php'; ?>
+
+    <!-- Auth dialogs (login/signup) -->
+    <?php include_once __DIR__ . '/components/login.php'; ?>
+    <?php include_once __DIR__ . '/components/signup.php'; ?>
     <script src="./node_modules/jquery/dist/jquery.min.js"></script>
     <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./js/loadComponents.js"></script>
+    <script src="./js/authDialogs.js"></script>
     <script src="./js/productLoader.js"></script>
   </body>
 </html>

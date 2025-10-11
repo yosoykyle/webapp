@@ -24,11 +24,20 @@ $(document).ready(function() {
         productContainer.empty();
         
         pageProducts.forEach(product => {
+            // Normalize image path: remove any leading slashes so URL resolves relative
+            // to the current page (prevents requests to the server root like /images/...)
+            const rawImage = (product.image || '').toString();
+            const trimmed = rawImage.replace(/^\/+/, '');
+            const resolvedSrc = new URL(trimmed, window.location.href).href;
+
+            // Debug: log the resolvedSrc for troubleshooting in browser console
+            try { console.debug('[productLoader] resolvedSrc for', product.name, resolvedSrc); } catch (e) { /* ignore if console missing */ }
+
             const productCard = `
                 <div class="col">
                     <div class="card mx-auto mt-2 rounded-4">
                         <img class="mx-auto card-img rounded-4"
-                            src="${product.image}"
+                            src="${resolvedSrc}"
                             width="auto"
                             height="auto"
                             alt="${product.name}"

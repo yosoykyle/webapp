@@ -372,6 +372,7 @@
   font-family: snymo;
   src: url(/fonts/SyneMono-Regular.ttf);
 }
+
 h1.display-4{
   font-family: pix; /* Replace with your desired font */
   font-weight: bolder;

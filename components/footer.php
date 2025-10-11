@@ -1,24 +1,18 @@
 <!-- footer.html fragment -->
 <footer class="pt-3">
   <div class="container">
-    <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+  <ul class="nav justify-content-center border-bottom pb-3 mb-3">
       <li class="nav-item">
-        <a href="home.html" class="nav-link px-2 text-body-secondary">Home</a>
+  <a href="home.php" class="nav-link px-2 text-body-secondary">Home</a>
       </li>
       <li class="nav-item">
-        <a href="products.html" class="nav-link px-2 text-body-secondary"
-          >Products</a
-        >
+        <a href="products.php" class="nav-link px-2 text-body-secondary">Products</a>
       </li>
       <li class="nav-item">
-        <a href="cart.html" class="nav-link px-2 text-body-secondary"
-          >Cart</a
-        >
+        <a href="cart.php" class="nav-link px-2 text-body-secondary">Cart</a>
       </li>
       <li class="nav-item">
-        <a href="aboutUs.html" class="nav-link px-2 text-body-secondary"
-          >About Us</a
-        >
+        <a href="aboutUs.php" class="nav-link px-2 text-body-secondary">About Us</a>
       </li>
     </ul>
     <p class="text-center text-body-secondary">
