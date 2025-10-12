@@ -1,29 +1,12 @@
-/*
-1. Create a directory
-mkdir webapp
-cd webapp
-npm init -y
+# Project Members
 
-2. Install packages
-npm install bootstrap
-npm install -D postcss postcss-cli autoprefixer postcss-import
+COMP 016 - Web Development
 
-3. Create postcss.config.js
-module.exports = {
-	plugins: {
-		autoprefixer: {}
-	}
-}
+This project (So Popped) (Main Branch) was created by the following members:
 
-4. Create styles.css
-@import "bootstrap/dist/css/bootstrap.min.css";
+- 2023-00354-SP-0 BALUYOT, KYLE FAJARDO
+- 2023-00374-SP-0 MANIQUIZ, STEPHANIE CRUZ
 
-5. Add this in package.json
-"scripts": {
-    "build:css": "postcss styles.css -o dist/styles.css",
-    "watch:css": "postcss styles.css -o dist/styles.css --watch"
-}
+BSIT 3-1
 
-ASSIGNMENT 
-
-*/
+Thank you.
