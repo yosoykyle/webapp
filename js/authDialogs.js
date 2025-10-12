@@ -226,11 +226,11 @@
           messages: {
             name: {
               required: "Please enter your first name",
-              minlength: "Name must be at least 2 characters long",
+              minlength: jQuery.validator.format("Name must be at least {0} characters long"),
             },
             last: {
               required: "Please enter your last name",
-              minlength: "Name must be at least 2 characters long",
+              minlength: jQuery.validator.format("Name must be at least {0} characters long"),
             },
             email: {
               required: "Please enter your email address",
@@ -277,12 +277,13 @@
             message: {
               required: true,
               minlength: 10,
+              maxlength: 100,
             },
           },
           messages: {
             name: {
               required: "Please enter your name",
-              minlength: "Name must be at least 2 characters long",
+              minlength: jQuery.validator.format("Name must be at least {0} characters long"),
             },
             email: {
               required: "Please enter your email",
@@ -293,7 +294,8 @@
             },
             message: {
               required: "Please enter your message",
-              minlength: "Message must be at least 10 characters long",
+              minlength: jQuery.validator.format("Message must be at least {0} characters long"),
+              maxlength: jQuery.validator.format("Message must be no more than {0} characters long"), 
             },
           },
           submitHandler: function (form) {
@@ -395,53 +397,9 @@
         $("#signupDialog").dialog("open");
       });
 
-      // 3.3 - Toggle password visibility for login form
-      $(document).on("click", "#toggleLoginPassword", function () {
-        const $inp = $("#loginPassword");
-        const $btn = $(this);
-        const isPassword = $inp.attr("type") === "password";
-
-        $inp.attr("type", isPassword ? "text" : "password");
-
-        // Update the emoji based on visibility state
-        if (isPassword) {
-          $btn.text("🙉"); // Show (password is now visible)
-        } else {
-          $btn.text("🙈"); // Hide (password is now hidden)
-        }
-      });
-
-      // 3.4 - Toggle password visibility for signup form
-      $(document).on("click", "#toggleSignupPassword", function () {
-        const $inp = $("#signupPassword");
-        const $btn = $(this);
-        const isPassword = $inp.attr("type") === "password";
-
-        $inp.attr("type", isPassword ? "text" : "password");
-
-        // Update the emoji based on visibility state
-        if (isPassword) {
-          $btn.text("🙉"); // Show (password is now visible)
-        } else {
-          $btn.text("🙈"); // Hide (password is now hidden)
-        }
-      });
-
-      // 3.5 - Toggle password visibility for signup confirmation
-      $(document).on("click", "#toggleSignupPassword2", function () {
-        const $inp = $("#signupPassword2");
-        const $btn = $(this);
-        const isPassword = $inp.attr("type") === "password";
-
-        $inp.attr("type", isPassword ? "text" : "password");
-
-        // Update the emoji based on visibility state
-        if (isPassword) {
-          $btn.text("🙉"); // Show (password is now visible)
-        } else {
-          $btn.text("🙈"); // Hide (password is now hidden)
-        }
-      });
+      // 3.3 - Toggle password visibility for login form (simplified)
+        // Moved out of setupDialogs to ensure handlers are bound even if jQuery UI
+        // isn't present at script execution time. See top-level bindings below.
 
       // 3.6 - Format phone input for signup form (user experience, not validation)
       $(document).on("input", "#signupPhone", function () {
@@ -490,7 +448,7 @@
     });
 
     // ===== WINDOW EVENTS =====
-    // 5.1 - Recompute dialog sizes and positions on window resize
+    // 5.1 - Recompute dialog sizes/positions on window resize
     // Recompute dialog sizes/positions on window resize
     $(window).on("resize", function () {
       if ($.ui && $.ui.dialog) {
@@ -516,4 +474,29 @@
       }
     });
   });
+})(jQuery);
+
+// Global handlers for toggling password visibility.
+// These are outside the jQuery UI init so they always work even if dialogs
+// are injected later or jQuery UI is loaded after this script.
+(function ($) {
+  // Reusable toggle function
+  function togglePassword(buttonSelector, inputSelector) {
+    $(document).on('click', buttonSelector, function (e) {
+      e.preventDefault();
+      const $btn = $(this);
+      const $inp = $(inputSelector);
+      if (!$inp || !$inp.length) return;
+
+      const isPassword = $inp.attr('type') === 'password';
+      $inp.attr('type', isPassword ? 'text' : 'password');
+      // Swap emoji: show closed-eyes when visible, monkey when hidden
+      $btn.text(isPassword ? '🙉' : '🙈');
+    });
+  }
+
+  // Bind handlers for known toggles
+  togglePassword('#toggleLoginPassword', '#loginPassword');
+  togglePassword('#toggleSignupPassword', '#signupPassword');
+  togglePassword('#toggleSignupPassword2', '#signupPassword2');
 })(jQuery);
